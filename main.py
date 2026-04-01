@@ -6,7 +6,14 @@ from routes.auth import router as auth_router
 
 
 app = FastAPI()
-#Salu2
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def saludar():

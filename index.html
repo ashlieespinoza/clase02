@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Gestión de Mascotas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Logo -->
+            <div class="logo">
+                <h1>PetCare</h1>
+            </div>
+
+            <!-- Navegación -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#inicio" class="nav-link" data-tab="inicio">Inicio</a></li>
+                    <li><a href="#acceso" class="nav-link" data-tab="acceso">Acceso</a></li>
+                    <li><a href="#servicios" class="nav-link" data-tab="servicios">Servicios</a></li>
+                    <li><a href="#mascotas" class="nav-link" data-tab="mascotas">Mascotas</a></li>
+                    <li><a href="#reporte" class="nav-link" data-tab="reporte">Reporte</a></li>
+                </ul>
+            </nav>
+
+            <!-- Footer del Sidebar -->
+            <footer class="sidebar-footer">
+                <div class="user-badge">
+                    <span class="user-name" id="userName">Usuario</span>
+                </div>
+                <button class="btn-logout" id="logoutBtn">Salir</button>
+            </footer>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Sección Inicio -->
+            <section id="inicio" class="section active">
+                <header class="section-header">
+                    <h2>Bienvenido a PetCare</h2>
+                    <p>Tu plataforma de gestión de mascotas</p>
+                </header>
+
+                <div class="section-body">
+                    <div class="welcome-banner">
+                        <h3>¡Hola! Nos alegra verte aquí</h3>
+                        <p>Gestiona de forma fácil todo lo relacionado con tus mascotas</p>
+                    </div>
+
+                    <form class="greeting-form">
+                        <div class="form-group">
+                            <label for="greetingName">Tu nombre:</label>
+                            <input type="text" id="greetingName" placeholder="Ingresa tu nombre" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Saludar</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sección Acceso -->
+            <section id="acceso" class="section">
+                <header class="section-header">
+                    <h2>Acceso</h2>
+                    <p>Inicia sesión o crea una nueva cuenta</p>
+                </header>
+
+                <div class="section-body">
+                    <div class="access-container">
+                        <!-- Formulario de Registro -->
+                        <div class="form-container">
+                            <h3>Registrarse</h3>
+                            <form class="registration-form">
+                                <div class="form-group">
+                                    <label for="registerEmail">Correo electrónico:</label>
+                                    <input type="email" id="registerEmail" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerPassword">Contraseña:</label>
+                                    <input type="password" id="registerPassword" placeholder="Ingresa tu contraseña" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerConfirm">Confirmar contraseña:</label>
+                                    <input type="password" id="registerConfirm" placeholder="Confirma tu contraseña" required>
+                                </div>
+                                <button type="submit" class="btn-primary">Crear cuenta</button>
+                            </form>
+                        </div>
+
+                        <!-- Formulario de Login -->
+                        <div class="form-container">
+                            <h3>Iniciar sesión</h3>
+                            <form class="login-form">
+                                <div class="form-group">
+                                    <label for="loginEmail">Correo electrónico:</label>
+                                    <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loginPassword">Contraseña:</label>
+                                    <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required>
+                                </div>
+                                <button type="submit" class="btn-primary">Ingresar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Servicios -->
+            <section id="servicios" class="section">
+                <header class="section-header">
+                    <h2>Servicios</h2>
+                    <p>Gestiona los servicios disponibles para tus mascotas</p>
+                </header>
+
+                <div class="section-body">
+                    <!-- Formulario para agregar servicio -->
+                    <div class="form-container">
+                        <h3>Agregar nuevo servicio</h3>
+                        <form class="service-form">
+                            <div class="form-group">
+                                <label for="serviceName">Nombre del servicio:</label>
+                                <input type="text" id="serviceName" placeholder="Ej: Baño y corte" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="servicePrice">Precio:</label>
+                                <input type="number" id="servicePrice" placeholder="Ej: 50" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Agregar servicio</button>
+                        </form>
+                    </div>
+
+                    <!-- Lista de servicios -->
+                    <div class="services-list-container">
+                        <h3>Servicios disponibles</h3>
+                        <ul id="servicesList" class="services-list">
+                            <li>No hay servicios registrados</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Mascotas -->
+            <section id="mascotas" class="section">
+                <header class="section-header">
+                    <h2>Mascotas</h2>
+                    <p>Registra y gestiona tus mascotas</p>
+                </header>
+
+                <div class="section-body">
+                    <!-- Formulario para registrar mascota -->
+                    <div class="form-container">
+                        <h3>Registrar mascota</h3>
+                        <form class="pet-form">
+                            <div class="form-group">
+                                <label for="petOwnerEmail">Correo del propietario:</label>
+                                <input type="email" id="petOwnerEmail" placeholder="correo@ejemplo.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="petName">Nombre de la mascota:</label>
+                                <input type="text" id="petName" placeholder="Ej: Max" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="petService">Servicio:</label>
+                                <select id="petService" required>
+                                    <option value="">Selecciona un servicio</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="petDate">Fecha:</label>
+                                <input type="date" id="petDate" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Registrar mascota</button>
+                        </form>
+                    </div>
+
+                    <!-- Buscador de mascotas -->
+                    <div class="search-container">
+                        <h3>Buscar mascota</h3>
+                        <form class="pet-search-form">
+                            <div class="form-group">
+                                <label for="searchPetEmail">Correo:</label>
+                                <input type="email" id="searchPetEmail" placeholder="Ingresa el correo" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Buscar</button>
+                        </form>
+                        <div id="petSearchResults" class="search-results">
+                            <p>Los resultados aparecerán aquí</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Reporte -->
+            <section id="reporte" class="section">
+                <header class="section-header">
+                    <h2>Reporte</h2>
+                    <p>Consulta reportes por correo</p>
+                </header>
+
+                <div class="section-body">
+                    <!-- Buscador de reporte -->
+                    <div class="search-container">
+                        <h3>Buscar por correo</h3>
+                        <form class="report-search-form">
+                            <div class="form-group">
+                                <label for="reportSearchEmail">Correo electrónico:</label>
+                                <input type="email" id="reportSearchEmail" placeholder="Ingresa el correo" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Buscar reporte</button>
+                        </form>
+                    </div>
+
+                    <!-- Área de resultados -->
+                    <div id="reportResults" class="results-area">
+                        <p>Los resultados del reporte aparecerán aquí</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
